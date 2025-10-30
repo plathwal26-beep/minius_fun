@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MiniUs — Custom 3D Printed Miniatures</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+  <meta name="description" content="MiniUs — Custom 3D printed miniatures, anime collectibles & personalised designs. DM for custom orders." />
+
+  <style>
+    /* ===== Brand variables ===== */
+    :root{
+      --bg: #0f1012;              /* dark background */
+      --panel: #17181a;           /* panels */
+      --muted: #9aa0a6;           /* muted text */
+      --accent: #e50914;          /* accent/red CTA (matches suggestion) */
+      --metal: linear-gradient(180deg,#cfcfcf,#9f9f9f);
+      --glass: rgba(255,255,255,0.03);
+      --rounded: 14px;
+      --max-width: 1200px;
+      --card-gap: 18px;
+      --shadow: 0 6px 20px rgba(0,0,0,0.55);
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    /* ===== Reset and base ===== */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,255,255,0.02), transparent),
+                  linear-gradient(180deg, var(--bg), #070708 120%);
+      color:#efeef0;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      font-size:16px;
+    }
+
+    .container{
+      width:92%;
+      max-width:var(--max-width);
+      margin:0 auto;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:40;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(15,16,18,0.6), rgba(15,16,18,0.35));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color:inherit;
+    }
+    .brand img{height:44px; width:44px; object-fit:contain; border-radius:8px; box-shadow:var(--shadow)}
+    .brand h1{font-size:18px; margin:0; letter-spacing:0.6px; font-weight:800}
+    .brand p{margin:0; font-size:12px; color:var(--muted); margin-top:2px}
+
+    nav ul{display:flex; gap:12px; list-style:none; padding:0; margin:0; align-items:center}
+    nav a{color:var(--muted); text-decoration:none; font-weight:600; padding:8px 12px; border-radius:10px}
+    nav a:hover{color:#fff; background:rgba(255,255,255,0.03)}
+
+    .cta{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 14px;
+      background:var(--accent);
+      color:#fff;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+      box-shadow: 0 6px 18px rgba(229,9,20,0.18);
+    }
+
+    /* ===== Hero ===== */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:20px;
+      align-items:center;
+      padding:42px 0;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:18px;
+      align-items:center;
+    }
+    .hero-left{
+      padding:20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--rounded);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    .logo-wrap{
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    .logo-large{
+      height:110px; width:110px; border-radius:14px; overflow:hidden; display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(180deg,#1b1c1e,#0f1012); box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    .logo-large img{max-width:90%; max-height:90%; filter:drop-shadow(0 4px 12px rgba(0,0,0,0.6))}
+
+    .hero-title{
+      font-size:30px;
+      margin:0 0 6px 0;
+      font-weight:800;
+      letter-spacing: -0.6px;
+    }
+    .hero-sub{color:var(--muted); margin:0 0 12px 0; font-weight:500}
+
+    .actions{display:flex; gap:12px; align-items:center}
+    .secondary{padding:8px 12px; border-radius:10px; background:transparent; border:1px solid rgba(255,255,255,0.04); color:var(--muted); font-weight:600}
+
+    /* ===== Product grid ===== */
+    .section{
+      margin:28px 0;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:var(--card-gap);
+    }
+
+    .card{
+      background:var(--panel);
+      border-radius:12px;
+      padding:12px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.03);
+      transition: transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s;
+    }
+    .card:hover{ transform: translateY(-8px); box-shadow: 0 18px 40px rgba(0,0,0,0.55) }
+
+    .product-img{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      height:200px; border-radius:10px; display:flex; align-items:center; justify-content:center; overflow:hidden;
+      margin-bottom:10px;
+    }
+    .product-img img{max-width:100%; max-height:100%; object-fit:contain}
+
+    .meta{display:flex; justify-content:space-between; align-items:center; gap:8px}
+    .meta .title{font-weight:700}
+    .meta .price{font-weight:800; color:var(--accent)}
+
+    /* ===== features/process ===== */
+    .features{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:18px;
+    }
+    .feature{
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+      padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.03);
+      text-align:center;
+    }
+    .feature h4{margin:8px 0 6px 0}
+
+    /* ===== Testimonials ===== */
+    .testimonials{display:grid; grid-template-columns: repeat(2,1fr); gap:12px}
+    .testimonial{padding:14px; border-radius:12px; background:var(--glass); border:1px dashed rgba(255,255,255,0.03)}
+
+    /* ===== Contact ===== */
+    form{display:grid; gap:12px}
+    input, textarea{
+      background:transparent; color:inherit; border:1px solid rgba(255,255,255,0.06); padding:12px; border-radius:10px;
+      font-family:inherit; outline:none;
+    }
+    input:focus, textarea:focus{ border-color: rgba(229,9,20,0.45); box-shadow: 0 6px 20px rgba(229,9,20,0.08) }
+
+    .footer{
+      padding:26px 0 64px 0; color:var(--muted);
+      display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+
+    /* ===== Responsive ===== */
+    @media (min-width:760px){
+      .hero{ grid-template-columns: 520px 1fr }
+      .hero-grid{ grid-template-columns: 1fr 1fr }
+      .grid{ grid-template-columns: repeat(3, 1fr) }
+    }
+    @media (min-width:1000px){
+      .grid{ grid-template-columns: repeat(4, 1fr) }
+      .features{ grid-template-columns: repeat(4, 1fr) }
+      .testimonials{ grid-template-columns: repeat(3, 1fr) }
+    }
+
+    /* small screens */
+    @media (max-width:420px){
+      .hero-title{ font-size:24px }
+      .logo-large{ height:86px; width:86px }
+      nav ul{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav" role="banner">
+      <a class="brand" href="#">
+        <!-- replace 'logo.png' with your actual file -->
+        <div class="logo-wrap">
+          <div class="logo-large" aria-hidden="true">
+            <img src="./Images/IMG_3633-removebg-preview.png" alt="MiniUs logo" style="height: max-content; width: max-content;">
+          </div>
+          <div>
+            <h1>MiniUs</h1>
+            <p>Custom 3D printed miniatures • Made in India</p>
+          </div>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <a href="#contact" class="cta">Order Custom</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-left">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <img src="logo-transparent.png" alt="MiniUs metallic logo" style="height:86px;width:86px;object-fit:contain;border-radius:10px">
+          <div>
+            <h2 id="hero-heading" class="hero-title">Mini Worlds. Major Detail.</h2>
+            <p class="hero-sub">Custom 3D printed anime figures, collectibles & personalised miniatures. Premium finish, paint & detailing — DM for commissions and bulk orders.</p>
+
+            <div class="actions">
+              <a class="cta" href="#products">Browse Collection</a>
+              <a class="secondary" href="#contact">Get a Quote</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- quick highlights -->
+        <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap">
+          <div style="padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)">
+            <strong>Free Shipping</strong> on orders over ₹999
+          </div>
+          <div style="padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)">
+            <strong>Custom Paints</strong> & weathering available
+          </div>
+          <div style="padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)">
+            <strong>Secure Payments</strong> — UPI, PayTM, Card
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <!-- showcase product grid (sample placeholders) -->
+        <div class="grid" id="products" aria-live="polite">
+          <!-- Card 1 -->
+          <article class="card" aria-label="Sample Product 1">
+            <div class="product-img">
+              <img src="placeholder1.jpg" alt="Red anime miniature on display">
+            </div>
+            <div class="meta">
+              <div class="title">Dragon Guardian Bust</div>
+              <div class="price">₹1,499</div>
+            </div>
+            <p style="color:var(--muted); margin:8px 0 0;">Limited edition painted bust. Height: 14 cm.</p>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card" aria-label="Sample Product 2">
+            <div class="product-img">
+              <img src="placeholder2.jpg" alt="Cute chibi mini collectible">
+            </div>
+            <div class="meta">
+              <div class="title">Chibi Fighter</div>
+              <div class="price">₹699</div>
+            </div>
+            <p style="color:var(--muted); margin:8px 0 0;">Unpainted / painted options available.</p>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card" aria-label="Sample Product 3">
+            <div class="product-img">
+              <img src="placeholder3.jpg" alt="Eagle wall plaque model">
+            </div>
+            <div class="meta">
+              <div class="title">Eagle Wall Plaque</div>
+              <div class="price">₹2,199</div>
+            </div>
+            <p style="color:var(--muted); margin:8px 0 0;">Hand-painted layered panels.</p>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="card" aria-label="Sample Product 4">
+            <div class="product-img">
+              <img src="placeholder4.jpg" alt="Naruto bust style collectible">
+            </div>
+            <div class="meta">
+              <div class="title">Ninja Smile Bust</div>
+              <div class="price">₹1,299</div>
+            </div>
+            <p style="color:var(--muted); margin:8px 0 0;">Ready to ship. 3D printed in PLA+</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS / FEATURES -->
+    <section id="process" class="section" aria-labelledby="proc-h">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <h3 id="proc-h" style="margin:0">How we make it</h3>
+        <p style="margin:0;color:var(--muted)">From concept to delivery — quality & detail at every step.</p>
+      </div>
+
+      <div style="height:18px"></div>
+
+      <div class="features" role="list">
+        <div class="feature" role="listitem">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+          </svg>
+          <h4>Design & Modelling</h4>
+          <p style="color:var(--muted);font-size:14px">Custom edits, scaling and poses to match your idea.</p>
+        </div>
+
+        <div class="feature" role="listitem">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v18" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+            <path d="M3 12h18" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+          </svg>
+          <h4>Premium Printing</h4>
+          <p style="color:var(--muted);font-size:14px">High-detail FDM & resin printing for flawless parts.</p>
+        </div>
+
+        <div class="feature" role="listitem">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="8" r="3" stroke="currentColor" stroke-width="1.25"/>
+            <path d="M5 21c2-5 12-5 14 0" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+          </svg>
+          <h4>Finishing & Paint</h4>
+          <p style="color:var(--muted);font-size:14px">Hand-painted shading, washes, and varnish for durability.</p>
+        </div>
+
+        <div class="feature" role="listitem">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 12h18" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+            <path d="M12 3v18" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+          </svg>
+          <h4>Pack & Ship</h4>
+          <p style="color:var(--muted);font-size:14px">Carefully boxed & tracked shipping across India.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="reviews" class="section" aria-labelledby="rev-h">
+      <h3 id="rev-h">What collectors say</h3>
+      <div style="height:12px"></div>
+      <div class="testimonials">
+        <div class="testimonial">
+          <strong>Riya K. —</strong>
+          <p style="margin:6px 0;color:var(--muted)">"Amazing detail and paintjob! The figurine looks even better in person. Quick response from the seller."</p>
+        </div>
+
+        <div class="testimonial">
+          <strong>Arjun P. —</strong>
+          <p style="margin:6px 0;color:var(--muted)">"Perfect size for my display shelf. Solid packaging and smooth finish."</p>
+        </div>
+
+        <div class="testimonial">
+          <strong>Vikram S. —</strong>
+          <p style="margin:6px 0;color:var(--muted)">"Commissioned a custom bust — exceeded expectations. Will order again."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section" aria-labelledby="contact-h">
+      <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
+        <div style="flex:1;min-width:280px">
+          <h3 id="contact-h">Get a quote / Custom order</h3>
+          <p style="color:var(--muted)">DM on Instagram or fill the quick form — we reply within 24–48 hrs.</p>
+
+          <form onsubmit="event.preventDefault(); alert('Thanks! We will contact you on Instagram/Email.');">
+            <input type="text" name="name" placeholder="Your name" required>
+            <input type="email" name="email" placeholder="Email or WhatsApp number" required>
+            <input type="text" name="item" placeholder="Product (eg: Naruto bust, keychain)" required>
+            <textarea name="notes" rows="4" placeholder="Any references/size/finish details"></textarea>
+            <div style="display:flex;gap:10px">
+              <button class="cta" type="submit" style="border:none">Send Request</button>
+              <a class="secondary" href="https://instagram.com/minius.3d" target="_blank" rel="noopener noreferrer">Message on Instagram</a>
+            </div>
+          </form>
+        </div>
+
+        <aside style="flex-basis:320px; flex:0 0 320px; min-width:260px">
+          <div style="padding:14px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)">
+            <h4 style="margin:0 0 8px 0">Contact</h4>
+            <p style="margin:0;color:var(--muted)">📍 India • Ships PAN India</p>
+            <p style="margin:6px 0 0;color:var(--muted)">✉️ <strong>DM on Instagram</strong></p>
+            <p style="margin:6px 0 0;color:var(--muted)">UPI / Card / PayTM accepted</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div>
+        <strong>MiniUs</strong><div style="color:var(--muted);font-size:13px">Small Creations, Big Impressions.</div>
+      </div>
+
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="https://instagram.com/minius.3d" target="_blank" rel="noopener noreferrer" style="color:var(--muted);text-decoration:none">Instagram</a>
+        <a href="#" style="color:var(--muted);text-decoration:none">Terms</a>
+        <a href="#" style="color:var(--muted);text-decoration:none">Privacy</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiniUs 3D - Custom 3D Prints & Miniatures</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img src="logo.png" alt="MiniUs Logo" />
+      </div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero" id="home">
+      <h1>Welcome to <span>MiniUs</span></h1>
+      <p>Premium 3D Printed Figures, Toys & Custom Miniatures</p>
+      <a href="#products" class="btn">Explore Collection</a>
+    </div>
+  </header>
+
+  <section id="about" class="about">
+    <h2>About Us</h2>
+    <p>
+      At <strong>MiniUs</strong>, we bring imagination to life through high-quality 3D printed collectibles.
+      Whether it's anime figures, fantasy miniatures, or custom designs — our creations blend creativity with precision.
+      Made with ❤️ in India.
+    </p>
+  </section>
+
+  <section id="products" class="products">
+    <h2>Our Creations</h2>
+    <div class="product-grid">
+      <div class="product-card"><img src="toy1.jpg" alt="3D Toy"><h3>Anime Figure</h3></div>
+      <div class="product-card"><img src="toy2.jpg" alt="3D Model"><h3>3D Collectible</h3></div>
+      <div class="product-card"><img src="toy3.jpg" alt="3D Keychain"><h3>Mini Keychain</h3></div>
+      <div class="product-card"><img src="toy4.jpg" alt="3D Art"><h3>Custom Model</h3></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>For custom orders or collaborations, reach out to us!</p>
+    <a href="https://www.instagram.com/minius.3d" target="_blank" class="btn">DM on Instagram</a>
+    <p>Email: <a href="mailto:minius3d@gmail.com">minius3d@gmail.com</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 MiniUs. All rights reserved.</p>
+  </footer>
+</body>
+</html>
